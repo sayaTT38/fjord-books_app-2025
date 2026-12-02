@@ -4,10 +4,10 @@ class Report < ApplicationRecord
   belongs_to :user
   has_many :comments, as: :commentable, dependent: :destroy
 
-  has_many :report_mentionings, class_name: 'ReportMention', foreign_key: :mentioning_report_id, dependent: :destroy
+  has_many :report_mentionings, class_name: 'ReportMention', foreign_key: :mentioning_report_id, dependent: :destroy, inverse_of: :mentioning
   has_many :mentioning_reports, through: :report_mentionings, source: :mentioned
 
-  has_many :report_mentioneds, class_name: 'ReportMention', foreign_key: :mentioned_report_id, dependent: :destroy
+  has_many :report_mentioneds, class_name: 'ReportMention', foreign_key: :mentioned_report_id, dependent: :destroy, inverse_of: :mentioned
   has_many :mentioned_reports, through: :report_mentioneds, source: :mentioning
 
   validates :title, presence: true
@@ -28,11 +28,11 @@ class Report < ApplicationRecord
     ids = []
     uris.each do |uri|
       uri = URI.parse(uri)
-      if uri.host == 'localhost' &&
-        uri.port == 3000 &&
-        uri.path.match?(%r{\A/reports/\d+\z})
-        ids.push(uri.path.split('/')[2].to_i)
-      end
+      next unless uri.host == 'localhost' &&
+                  uri.port == 3000 &&
+                  uri.path.match?(%r{\A/reports/\d+\z})
+
+      ids.push(uri.path.split('/')[2].to_i)
     end
     ids
   end
