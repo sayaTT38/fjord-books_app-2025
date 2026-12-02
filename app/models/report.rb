@@ -20,4 +20,18 @@ class Report < ApplicationRecord
   def created_on
     created_at.to_date
   end
+
+  def extract_mentioned_report_ids
+    uris = URI.extract(content)
+    ids = []
+    uris.each do |uri|
+      uri = URI.parse(uri)
+      if uri.host == 'localhost' &&
+        uri.port == 3000 &&
+        uri.path.match?(%r{\A/reports/\d+\z})
+        ids.push(uri.path.split('/')[2].to_i)
+      end
+    end
+    return ids
+  end
 end
