@@ -13,6 +13,8 @@ class Report < ApplicationRecord
   validates :title, presence: true
   validates :content, presence: true
 
+  after_save :update_mentions
+
   def editable?(target_user)
     user == target_user
   end
@@ -20,8 +22,6 @@ class Report < ApplicationRecord
   def created_on
     created_at.to_date
   end
-
-  after_save :update_mentions
 
   def extract_mentioned_report_ids
     uris = URI.extract(content)
