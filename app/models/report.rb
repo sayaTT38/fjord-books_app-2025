@@ -26,17 +26,16 @@ class Report < ApplicationRecord
   private
 
   def extract_mentioned_report_ids
-    uris = URI.extract(content)
-    ids = []
-    uris.each do |uri|
+    URI.extract(content).filter_map do |uri|
       uri = URI.parse(uri)
       next unless uri.host == 'localhost' &&
-                  uri.port == 3000 &&
-                  uri.path.match?(%r{\A/reports/\d+\z})
+                  uri.port == 3000
 
-      ids.push(uri.path.split('/')[2].to_i)
+      match = %r{\A/reports/(\d)+\z}.match(uri.path)
+      next unless match
+
+      match[1].to_i
     end
-    ids
   end
 
   def update_mentions
