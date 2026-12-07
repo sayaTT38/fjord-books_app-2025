@@ -31,7 +31,7 @@ class Report < ApplicationRecord
       next unless uri.host == 'localhost' &&
                   uri.port == 3000
 
-      match = %r{\A/reports/(\d)+\z}.match(uri.path)
+      match = %r{\A/reports/(\d+)\z}.match(uri.path)
       next unless match
 
       match[1].to_i
