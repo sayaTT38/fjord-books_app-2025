@@ -4,11 +4,11 @@ class Report < ApplicationRecord
   belongs_to :user
   has_many :comments, as: :commentable, dependent: :destroy
 
-  has_many :report_mentionings, class_name: 'ReportMention', foreign_key: :mentioning_report_id, dependent: :destroy, inverse_of: :mentioning
-  has_many :mentioning_reports, through: :report_mentionings, source: :mentioned
+  has_many :sent_report_mentions, class_name: 'ReportMention', foreign_key: :mentioning_report_id, dependent: :destroy, inverse_of: :mentioning
+  has_many :mentioning_reports, through: :sent_report_mentions, source: :mentioned
 
-  has_many :report_mentioneds, class_name: 'ReportMention', foreign_key: :mentioned_report_id, dependent: :destroy, inverse_of: :mentioned
-  has_many :mentioned_reports, through: :report_mentioneds, source: :mentioning
+  has_many :received_report_mentions, class_name: 'ReportMention', foreign_key: :mentioned_report_id, dependent: :destroy, inverse_of: :mentioned
+  has_many :mentioned_reports, through: :received_report_mentions, source: :mentioning
 
   validates :title, presence: true
   validates :content, presence: true
