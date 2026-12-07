@@ -39,7 +39,7 @@ class Report < ApplicationRecord
   end
 
   def update_mentions
-    report_ids = extract_mentioned_report_ids
+    report_ids = extract_mentioned_report_ids - [id]
     self.mentioning_reports = Report.where(id: report_ids)
   end
 end
