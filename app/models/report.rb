@@ -23,6 +23,8 @@ class Report < ApplicationRecord
     created_at.to_date
   end
 
+  private
+
   def extract_mentioned_report_ids
     uris = URI.extract(content)
     ids = []
