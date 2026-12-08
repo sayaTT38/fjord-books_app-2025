@@ -28,8 +28,7 @@ class Report < ApplicationRecord
   def extract_mentioned_report_ids
     URI.extract(content).filter_map do |uri|
       uri = URI.parse(uri)
-      next unless uri.host == 'localhost' &&
-                  uri.port == 3000
+      next unless uri.host == 'localhost' && uri.port == 3000
 
       match = %r{\A/reports/(\d+)\z}.match(uri.path)
       next unless match
