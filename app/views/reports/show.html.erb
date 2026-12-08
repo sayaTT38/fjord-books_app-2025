@@ -2,6 +2,7 @@
 
 <div class="show-item">
   <%= render @report %>
+  <%= render 'mentioned_reports', report: @report %>
 </div>
 
 <%= render 'application/comments', commentable: @report %>
