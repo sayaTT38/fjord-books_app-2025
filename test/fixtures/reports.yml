@@ -5,3 +5,8 @@ alice_report:
   content: 'テストの書き方を学んだよ'
   user: alice
   created_at: "2026-12-04 14:34:42.276168000 JST +09:00"
+
+bob_report:
+  title: '完全に理解した'
+  content: 'Railsについて完全に理解したな'
+  user: bob
