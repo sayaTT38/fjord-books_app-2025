@@ -8,4 +8,12 @@ class UserTest < ActiveSupport::TestCase
   # assert_equal("Hi! I'm Alice.", user.greet)
   # end
 
+  test '#name_or_email name_presence' do
+    user = users(:alice)
+    assert_equal('Alice', user.name)
+  end
+  test '#name_or_email email' do
+    user = users(:bob)
+    assert_equal('bob@example.com', user.email)
+  end
 end
