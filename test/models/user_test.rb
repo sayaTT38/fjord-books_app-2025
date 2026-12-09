@@ -3,7 +3,9 @@
 require 'test_helper'
 
 class UserTest < ActiveSupport::TestCase
-  # test "the truth" do
-  #   assert true
+  # test '#greet' do
+  # user =  users(:alice)
+  # assert_equal("Hi! I'm Alice.", user.greet)
   # end
+
 end
