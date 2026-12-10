@@ -11,3 +11,7 @@
 cherry_book:
   title: 'チェリー本'
   memo: 'とてもいい本です。'
+
+zero_book:
+  title: 'ゼロからわかるRuby超入門'
+  memo: '一番最初に読む本。'

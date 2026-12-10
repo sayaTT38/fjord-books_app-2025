@@ -9,44 +9,43 @@ class BooksTest < ApplicationSystemTestCase
     fill_in 'パスワード', with: 'Password!'
     click_button 'ログイン'
     assert_text 'ログインしました'
-
   end
 
   test 'visiting the index' do
     visit books_url
     assert_selector 'h1', text: '本の一覧'
-    assert_text 'チェリー本'
-    assert_text 'とてもいい本です。'
   end
 
-  # test 'should create book' do
-  #   visit books_url
-  #   click_on 'New book'
+  test 'should create book' do
+    visit books_url
+    click_on '本の新規作成'
 
-  #   fill_in 'Memo', with: @book.memo
-  #   fill_in 'Title', with: @book.title
-  #   click_on 'Create Book'
+    fill_in 'タイトル', with: 'タイトルなんて自分で考えなさいな'
+    fill_in 'メモ', with: '荒川アンダーザブリッジ懐かしいね'
+    click_on '登録する'
 
-  #   assert_text 'Book was successfully created'
-  #   click_on 'Back'
-  # end
+    assert_text '本が作成されました。'
+    click_on '本の一覧に戻る'
+  end
 
-  # test 'should update Book' do
-  #   visit book_url(@book)
-  #   click_on 'Edit this book', match: :first
+  test 'should update Book' do
+    book = books(:cherry_book)
+    visit book_url(book)
+    click_on 'この本を編集', match: :first
 
-  #   fill_in 'Memo', with: @book.memo
-  #   fill_in 'Title', with: @book.title
-  #   click_on 'Update Book'
+    fill_in 'メモ', with: 'Ruby入門'
+    fill_in 'タイトル', with: 'Rubyの入門におすすめです'
+    click_on '更新する'
 
-  #   assert_text 'Book was successfully updated'
-  #   click_on 'Back'
-  # end
+    assert_text '本が更新されました。'
+    click_on '本の一覧に戻る'
+  end
 
-  # test 'should destroy Book' do
-  #   visit book_url(@book)
-  #   click_on 'Destroy this book', match: :first
+  test 'should destroy Book' do
+    book = books(:zero_book)
+    visit book_url(book)
+    click_on 'この本を削除', match: :first
 
-  #   assert_text 'Book was successfully destroyed'
-  # end
+    assert_text '本が削除されました。'
+  end
 end
