@@ -1,3 +1,7 @@
+# rubocop-railsのCopを明示的に読み込む
+plugins:
+  - rubocop-rails
+
 inherit_gem:
   rubocop-fjord:
     - "config/rubocop.yml"
