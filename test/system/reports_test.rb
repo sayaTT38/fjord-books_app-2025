@@ -25,6 +25,8 @@ class ReportsTest < ApplicationSystemTestCase
     click_on '登録する'
 
     assert_text '日報が作成されました。'
+    assert_text '今日はいい天気'
+    assert_text '勉強がはかどりました。'
     click_on '日報の一覧に戻る'
   end
 

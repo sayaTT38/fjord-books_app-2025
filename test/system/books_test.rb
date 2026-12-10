@@ -38,6 +38,8 @@ class BooksTest < ApplicationSystemTestCase
     click_on '更新する'
 
     assert_text '本が更新されました。'
+    assert_text 'Ruby入門'
+    assert_text 'Rubyの入門におすすめです'
     click_on '本の一覧に戻る'
   end
 
