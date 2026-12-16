@@ -14,6 +14,9 @@ class BooksTest < ApplicationSystemTestCase
   test 'visiting the index' do
     visit books_url
     assert_selector 'h1', text: '本の一覧'
+
+    assert_text 'チェリー本'
+    assert_text 'とてもいい本です。'
   end
 
   test 'should create book' do
@@ -26,6 +29,9 @@ class BooksTest < ApplicationSystemTestCase
 
     assert_text '本が作成されました。'
     click_on '本の一覧に戻る'
+
+    assert_text 'タイトルなんて自分で考えなさいな'
+    assert_text '荒川アンダーザブリッジ懐かしいね'
   end
 
   test 'should update Book' do
@@ -38,9 +44,10 @@ class BooksTest < ApplicationSystemTestCase
     click_on '更新する'
 
     assert_text '本が更新されました。'
+    click_on '本の一覧に戻る'
+
     assert_text 'Ruby入門'
     assert_text 'Rubyの入門におすすめです'
-    click_on '本の一覧に戻る'
   end
 
   test 'should destroy Book' do
@@ -49,5 +56,9 @@ class BooksTest < ApplicationSystemTestCase
     click_on 'この本を削除', match: :first
 
     assert_text '本が削除されました。'
+    assert_current_path books_url
+    assert_selector 'h1', text: '本の一覧'
+    refute_text 'ゼロからわかるRuby超入門'
+    refute_text '一番最初に読む本。'
   end
 end
