@@ -14,6 +14,9 @@ class ReportsTest < ApplicationSystemTestCase
   test 'visiting the index' do
     visit reports_url
     assert_selector 'h1', text: '日報の一覧'
+
+    assert_text 'Railsの勉強'
+    assert_text 'テストの書き方を学んだよ'
   end
 
   test 'should create report' do
@@ -25,9 +28,10 @@ class ReportsTest < ApplicationSystemTestCase
     click_on '登録する'
 
     assert_text '日報が作成されました。'
+    click_on '日報の一覧に戻る'
+  
     assert_text '今日はいい天気'
     assert_text '勉強がはかどりました。'
-    click_on '日報の一覧に戻る'
   end
 
   test 'should update Report' do
@@ -41,6 +45,9 @@ class ReportsTest < ApplicationSystemTestCase
 
     assert_text '日報が更新されました。'
     click_on '日報の一覧に戻る'
+
+    assert_text 'Rubyの勉強'
+    assert_text 'Rubyのメソッドをいくつか覚えたよ'
   end
 
   test 'should destroy Report' do
@@ -49,5 +56,9 @@ class ReportsTest < ApplicationSystemTestCase
     click_on 'この日報を削除', match: :first
 
     assert_text '日報が削除されました。'
+    assert_current_path reports_url
+    assert_selector 'h1', text: '日報の一覧'
+    refute_text 'Railsの勉強'
+    refute_text 'テストの書き方を学んだよ'
   end
 end
