@@ -29,7 +29,7 @@ class ReportsTest < ApplicationSystemTestCase
 
     assert_text '日報が作成されました。'
     click_on '日報の一覧に戻る'
-  
+
     assert_text '今日はいい天気'
     assert_text '勉強がはかどりました。'
   end
