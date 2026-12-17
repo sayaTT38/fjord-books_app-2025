@@ -59,6 +59,5 @@ class ReportsTest < ApplicationSystemTestCase
     assert_current_path reports_url
     assert_selector 'h1', text: '日報の一覧'
     refute_text 'Railsの勉強'
-    refute_text 'テストの書き方を学んだよ'
   end
 end

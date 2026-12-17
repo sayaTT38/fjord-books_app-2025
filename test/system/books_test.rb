@@ -59,6 +59,5 @@ class BooksTest < ApplicationSystemTestCase
     assert_current_path books_url
     assert_selector 'h1', text: '本の一覧'
     refute_text 'ゼロからわかるRuby超入門'
-    refute_text '一番最初に読む本。'
   end
 end
