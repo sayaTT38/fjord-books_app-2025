@@ -16,7 +16,7 @@ class ReportTest < ActiveSupport::TestCase
 
   test '#created_on' do
     report = reports(:alice_report)
-    assert_equal(Date.new(2026, 12, 4), report.created_on)
+    assert_equal(Date.current, report.created_on)
   end
 
   test '他の日報のURLを含む日報を保存すると、言及先の日報と関連付けられる' do
