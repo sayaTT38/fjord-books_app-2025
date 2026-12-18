@@ -1,9 +1,9 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  title: MyString
-  memo: MyText
+cherry_book:
+  title: 'チェリー本'
+  memo: 'とてもいい本です。'
 
-two:
-  title: MyString
-  memo: MyText
+zero_book:
+  title: 'ゼロからわかるRuby超入門'
+  memo: '一番最初に読む本。'

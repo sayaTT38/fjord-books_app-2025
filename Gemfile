@@ -53,6 +53,9 @@ group :development, :test do
   gem 'rubocop-rails-omakase', require: false
 
   gem 'rubocop-fjord', require: false
+
+  # Rails 8.0.2との互換性の問題でバージョンを下げている
+  gem 'minitest', '~> 5.25'
 end
 
 group :development do
@@ -67,7 +70,8 @@ end
 
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
-  gem 'capybara'
+  # Chrome 158対応（teamcapybara/capybara#2865）。次のリリースが出たら外す
+  gem 'capybara', github: 'teamcapybara/capybara', ref: '2171fc39b83c8711bd7d9db84785e729f4c5f466'
   gem 'selenium-webdriver'
 end
 
@@ -76,3 +80,5 @@ gem 'devise'
 gem 'devise-i18n'
 gem 'kaminari'
 gem 'rails_autolink'
+# Rails 8.0.2との互換性の問題でバージョンを下げている
+gem 'json', '< 3'
